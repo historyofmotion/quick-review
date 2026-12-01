@@ -131,3 +131,9 @@ This document tracks all project requirements, architectural decisions, design c
        - Automatically initializes from the active set's most recently tagged record if settings have not yet recorded tags.
        - Adapts when switching sets to that set's most recently tagged record.
        - Updating tags on save or editing tags dynamically updates the default for subsequent new entries.
+
+- **2026-11-30**:
+  - **Removed the SwiftUI prototype** (`Sources/`, `Package.swift`, `Tests/QuickReviewTests/`). Electron is the only app.
+    - It had not changed since the initial commit and lacked every feature added since (short IDs, lowercase tags, tag autocomplete, Tag sort, last-used tags, set switcher).
+    - Its data format no longer matched Electron's (UUID ids vs `rec-…`, `recordDescription` vs `description`, no fractional-second dates, no `shortId`), so launching it could overwrite sets in `~/Documents/Quick Review/Sets/`.
+    - The code is still in git history; tag `v2026-sept` points at the last commit that has it (`git checkout v2026-sept -- Sources Package.swift`).
