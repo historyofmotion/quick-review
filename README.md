@@ -79,6 +79,6 @@ Quick-Review/
 │       ├── index.html        # App structure & full review overlay
 │       ├── styles.css        # Native macOS styling & themes
 │       └── app.js            # Reactive application coordinator & event handlers
-└── tests/
+└── Tests/
     └── storage.test.js       # Automated test suite
 ```
